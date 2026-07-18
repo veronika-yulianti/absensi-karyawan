@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EmployeeController;
@@ -21,7 +22,12 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('positions', PositionController::class);
     Route::resource('employees', EmployeeController::class);
 
-    Route::get('/attendances', fn () => redirect()->route('dashboard'))->name('attendances.index');
+    Route::get('/attendances', [AttendanceController::class, 'index'])->name('attendances.index');
+    Route::post('/attendances/check-in', [AttendanceController::class, 'checkIn'])->name('attendances.check-in');
+    Route::post('/attendances/check-out', [AttendanceController::class, 'checkOut'])->name('attendances.check-out');
+    Route::get('/attendances/admin', [AttendanceController::class, 'admin'])->name('attendances.admin');
+    Route::post('/attendances', [AttendanceController::class, 'store'])->name('attendances.store');
+
     Route::get('/reports', fn () => redirect()->route('dashboard'))->name('reports.index');
 });
 
