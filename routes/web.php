@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\PositionController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,10 +17,10 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Placeholder routes for sidebar navigation
-    Route::get('/departments', fn () => redirect()->route('dashboard'))->name('departments.index');
-    Route::get('/positions', fn () => redirect()->route('dashboard'))->name('positions.index');
-    Route::get('/employees', fn () => redirect()->route('dashboard'))->name('employees.index');
+    Route::resource('departments', DepartmentController::class);
+    Route::resource('positions', PositionController::class);
+    Route::resource('employees', EmployeeController::class);
+
     Route::get('/attendances', fn () => redirect()->route('dashboard'))->name('attendances.index');
     Route::get('/reports', fn () => redirect()->route('dashboard'))->name('reports.index');
 });

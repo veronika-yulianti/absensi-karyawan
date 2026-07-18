@@ -1,0 +1,34 @@
+<x-app-layout>
+    <x-slot name="title">Tambah Jabatan - AbsensiKu</x-slot>
+    <x-slot name="breadcrumb">Tambah Jabatan</x-slot>
+
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Tambah Jabatan</h1>
+        <p class="mt-1 text-sm text-gray-500">Isi data jabatan baru.</p>
+    </div>
+
+    <div class="bg-white rounded-xl ring-1 ring-gray-900/5 p-6 max-w-xl">
+        <form method="POST" action="{{ route('positions.store') }}">
+            @csrf
+
+            <div class="space-y-5">
+                <div>
+                    <label for="nama" class="block text-sm font-medium text-gray-700 mb-1">Nama Jabatan <span class="text-red-500">*</span></label>
+                    <input type="text" id="nama" name="nama" value="{{ old('nama') }}" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-[#0071C2] focus:ring-2 focus:ring-[#0071C2] outline-none text-sm" required autofocus>
+                    @error('nama') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="deskripsi" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+                    <textarea id="deskripsi" name="deskripsi" rows="3" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-[#0071C2] focus:ring-2 focus:ring-[#0071C2] outline-none text-sm">{{ old('deskripsi') }}</textarea>
+                    @error('deskripsi') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 mt-6 pt-5 border-t border-gray-100">
+                <a href="{{ route('positions.index') }}" class="px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">Batal</a>
+                <button type="submit" class="px-4 py-2.5 text-sm font-semibold text-white bg-[#0071C2] rounded-lg hover:bg-[#005999] transition-colors">Simpan</button>
+            </div>
+        </form>
+    </div>
+</x-app-layout>
