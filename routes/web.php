@@ -7,6 +7,7 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingPageController::class)->name('landing');
@@ -28,7 +29,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/attendances/admin', [AttendanceController::class, 'admin'])->name('attendances.admin');
     Route::post('/attendances', [AttendanceController::class, 'store'])->name('attendances.store');
 
-    Route::get('/reports', fn () => redirect()->route('dashboard'))->name('reports.index');
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/export', [ReportController::class, 'exportCsv'])->name('reports.export');
 });
 
 require __DIR__.'/auth.php';
